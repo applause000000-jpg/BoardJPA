@@ -1,0 +1,22 @@
+package com.park.jpaboard02.repository;
+
+import com.park.jpaboard02.domain.Member;
+import com.park.jpaboard02.domain.Reply;
+import com.park.jpaboard02.repository.search.BoardSearch;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.List;
+
+public interface ReplyRepository extends JpaRepository<Reply,Long>{
+    @Query("select r from Reply r where r.board.bno=:bno")
+    Page<Reply> findByBoardId(Long bno, Pageable pageable);
+//    List<Reply> findByBoard_Bno(Long boardBno);
+
+    @Modifying
+    @Query("delete from Reply b where b.board.bno=:bno")
+    void deleteByBoardId(Long bno);
+}
